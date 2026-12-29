@@ -1,6 +1,24 @@
-# audition-mcp
+# audition-mcp-ptbr
 
-Servidor MCP que controla o Adobe Audition aberto no Windows. Ele abre, edita, mede e exporta áudio, monta sessões multipista, insere efeitos sem abrir janela, roteia faixas para bus e ajusta volume, pan, fades e efeitos em unidades reais (Hz, dB, Q, ms). Testado no Audition 27.0.1 em português.
+**Português** · [English](README.en.md)
+
+Servidor MCP que controla o Adobe Audition aberto no Windows. Ele abre, edita, mede e exporta áudio, monta sessões multipista, insere efeitos sem abrir janela, roteia faixas para bus e ajusta volume, pan, fades e efeitos em unidades reais (Hz, dB, Q, ms). Testado no Audition 27.0.1 em português. Funciona com qualquer cliente MCP (Claude Desktop, Claude Code, Cursor e outros).
+
+## Em resumo
+
+Cada item abaixo pode ser conferido no código, nos testes ou nas medições descritas neste README.
+
+| Recurso | Como é comprovado |
+|---|---|
+| Efeitos inseridos no rack sem abrir janela (14 efeitos, em qualquer slot) | Gravados no `.sesx`, reabertos pelo Audition e relidos valor por valor |
+| Ajustes de efeito em unidades reais (Hz, dB, Q, ms), com checagem de faixa | Cada ajuste traz a sua prova (`proof`): `audio` (escala medida num mixdown) ou `window` (lida na janela do efeito) |
+| Loudness e diagnóstico: LUFS integrado, LRA, true peak, piso de ruído, bandas, zumbido, clipagem, fase | Medições com FFmpeg, também em documento aberto não salvo e em sessão |
+| Recusa os 126 comandos que abrem janela e os 132 sem prova | Classificados pelo dicionário de comandos do próprio Audition; uma janela travaria os pedidos seguintes |
+| Nunca sobrescreve arquivo nem fecha documento alterado sem pedido | Exige `overwrite: true` ou `discard: true` |
+| Edição inválida de sessão não muda nada; valor que o Audition não guardou é desfeito | Responde `NOT_KEPT` ou `UNVERIFIED`; as 10 cópias mais novas ficam ao lado da sessão |
+| Faixa mono em bus estéreo, lei de pan e ganho do bus | Medido por canal no mixdown (tabela abaixo) |
+| Testes | 57 testes de unidade (`npm test`) e um teste completo no Audition aberto (`node e2e/run.mjs`) |
+| Skill para o Claude: engenheiro de áudio sênior | [`skills/engenheiro-audio-senior`](skills/engenheiro-audio-senior) |
 
 ## Como funciona
 
