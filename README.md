@@ -101,6 +101,12 @@ Tempos medidos num degrau de nível (compressor a −30 dB, 10:1): a redução c
 - O Audition não deixa ClickPopEliminator, Doppler, GraphicPhaseShifter e PitchBender entrarem no rack de uma faixa.
 - Se o cliente MCP for um app empacotado (MSIX), como o Claude Desktop da Microsoft Store, as pastas de troca ficam em `%TEMP%\audition-mcp`, porque o Windows esconde do Audition o que o app grava em AppData.
 
+## Skill para o Claude: engenheiro de áudio sênior
+
+A pasta [`skills/engenheiro-audio-senior`](skills/engenheiro-audio-senior) traz uma skill que ensina o Claude a usar este servidor como um engenheiro de pós-produção: mede antes de mexer, escolhe a cadeia de efeitos pela medição, mira o loudness de cada destino (YouTube, podcast, audiobook, broadcast) e entrega sessão, master e comparativo antes e depois.
+
+Para instalar no Claude Code, copie a pasta para `~/.claude/skills/engenheiro-audio-senior` (ou para `.claude/skills/` do seu projeto). No claude.ai, compacte a pasta em .zip e envie na área de Skills das configurações. A referência à norma da ABNT ainda não foi conferida.
+
 ## Contribuir
 
 Issues e pull requests são bem-vindos. O passo a passo e as regras estão em [CONTRIBUTING.md](CONTRIBUTING.md).
