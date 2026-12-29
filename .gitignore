@@ -1,0 +1,9 @@
+﻿node_modules/
+dist/
+e2e/results/
+# Mapa do DOM gerado pelo introspect/run-dump.ps1: traz textos da própria Adobe e caminhos da máquina
+introspect/dom-dump.json
+*.wav
+*.mp3
+*.sesx
+*.pkf
